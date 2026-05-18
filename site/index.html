@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LightSyncEvent — Fynn Stüber · Lichtdesign &amp; Showtechnik</title>
+  <meta name="description" content="LightSyncEvent von Fynn Stüber — Lichtdesign, Showtechnik und Stage Programming für Konzerte, Festivals und Live-Events." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Smooth scroll + GSAP scroll-driven animation pipeline -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Loading veil -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-bulb">
+      <svg viewBox="0 0 100 140" width="80" height="112" aria-hidden="true">
+        <g fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round">
+          <path d="M50 18 C30 18 20 36 26 56 C30 68 38 72 40 84 L60 84 C62 72 70 68 74 56 C80 36 70 18 50 18 Z" />
+          <path d="M42 84 L42 92 L58 92 L58 84" />
+          <path d="M42 96 L58 96 M44 100 L56 100 M46 104 L54 104" />
+          <path d="M50 108 L50 114" />
+          <g class="rays">
+            <path d="M50 6 L50 14" /><path d="M22 14 L28 20" /><path d="M78 14 L72 20" />
+            <path d="M8 36 L16 38" /><path d="M92 36 L84 38" />
+            <path d="M12 64 L20 62" /><path d="M88 64 L80 62" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="loader-text">LIGHTSYNC<span>EVENT</span></div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- WebGL canvas mounts here -->
+  <canvas id="webgl"></canvas>
+
+  <!-- Vignette / scanlines / atmosphere overlay -->
+  <div class="atmosphere"></div>
+  <div class="read-veil"></div>
+  <div class="scanlines"></div>
+
+  <!-- Top navigation -->
+  <header class="nav">
+    <a class="nav-brand" href="#top" aria-label="LightSyncEvent Startseite">
+      <svg class="nav-bulb" viewBox="0 0 100 140" width="28" height="38" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M50 18 C30 18 20 36 26 56 C30 68 38 72 40 84 L60 84 C62 72 70 68 74 56 C80 36 70 18 50 18 Z" />
+          <path d="M42 84 L42 92 L58 92 L58 84 M42 96 L58 96 M44 100 L56 100 M46 104 L54 104 M50 108 L50 114" />
+          <path d="M50 6 L50 14 M22 14 L28 20 M78 14 L72 20 M8 36 L16 38 M92 36 L84 38 M12 64 L20 62 M88 64 L80 62" />
+        </g>
+      </svg>
+      <span>LIGHTSYNC<em>EVENT</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#shows">Shows</a>
+      <a href="#about">Über</a>
+      <a href="#kontakt" class="nav-cta">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ================================ HERO ================================ -->
+    <section class="hero-scene" id="hero" data-scene="hero">
+      <div class="hero-stage">
+        <div class="hero-grid"></div>
+
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal">
+            <span class="dot"></span> Lichtdesign · Showtechnik · Stage Programming
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="line">LIGHT</span>
+            <span class="line line-accent">SYNC</span>
+            <span class="line">EVENT</span>
+          </h1>
+
+          <p class="hero-sub reveal">
+            Lichtshows, die im Takt der Musik atmen. Jede Sekunde komponiert,
+            jeder Beam programmiert &mdash; von Fynn Stüber für Bühnen, die in
+            Erinnerung bleiben.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#kontakt">
+              <span>Anfrage starten</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#shows">Referenzen ansehen</a>
+          </div>
+
+          <div class="hero-meta reveal">
+            <div><strong>50+</strong><span>Live-Shows</span></div>
+            <div><strong>12</strong><span>Festival-Stages</span></div>
+            <div><strong>∞</strong><span>Watt im Rig</span></div>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#leistungen" aria-label="Weiter scrollen">
+          <span>SCROLL</span>
+          <span class="scroll-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================ LEISTUNGEN ============================ -->
+    <section class="services" id="leistungen">
+      <div class="section-head reveal">
+        <span class="section-tag">// 01 · Leistungen</span>
+        <h2>Was wir zum Leuchten bringen.</h2>
+        <p>Vom ersten Konzept bis zum finalen Blackout — komplette Lichtdesigns aus einer Hand.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32"><path d="M24 4 L8 14 V34 L24 44 L40 34 V14 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M24 4 V24 M24 24 L8 14 M24 24 L40 14 M24 24 V44" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <h3>Lichtdesign</h3>
+          <p>Konzeption von Lichtshows passend zu Genre, Setlist und Bühnenarchitektur. Jeder Song bekommt seine eigene Sprache.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32"><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M24 4 L18 22 H30 Z M44 24 L26 18 V30 Z M24 44 L30 26 H18 Z M4 24 L22 30 V18 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Stage Programming</h3>
+          <p>Cuelisten, Timecode, Pixel-Mapping. Programmiert auf grandMA, Avolites &amp; Chamsys — frame-genau zur Musik.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32"><path d="M6 38 L18 22 L26 30 L42 10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="22" r="2" fill="currentColor"/><circle cx="26" cy="30" r="2" fill="currentColor"/><circle cx="42" cy="10" r="2" fill="currentColor"/><path d="M6 42 H42" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Show Operating</h3>
+          <p>Live am Pult: Reaktion auf Crowd, Tempo und Energie. Wo Programmierung endet, beginnt das Gespür.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32"><rect x="6" y="10" width="36" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 32 V40 M34 32 V40 M10 40 H38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="20" r="2" fill="currentColor"/><circle cx="24" cy="20" r="2" fill="currentColor"/><circle cx="32" cy="20" r="2" fill="currentColor"/></svg>
+          </div>
+          <h3>Technik &amp; Rigging</h3>
+          <p>Equipmentplanung, Truss-Layouts, sichere Hängungen. Vom Club-Set bis zum Open-Air-Mainstage.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== SHOWS ============================== -->
+    <section class="shows" id="shows">
+      <div class="section-head reveal">
+        <span class="section-tag">// 02 · Referenzen</span>
+        <h2>Shows, die noch nachklingen.</h2>
+        <p>Eine Auswahl vergangener Produktionen. Jede mit eigener Handschrift.</p>
+      </div>
+
+      <div class="show-grid">
+        <!-- To use real photos: drop a file into ./shows/ and set --img: url('./shows/your.jpg'); -->
+        <article class="show-card reveal" style="--hue: 280">
+          <div class="show-image" data-img="shows/show-01.jpg"></div>
+          <div class="show-meta">
+            <span class="show-tag">FESTIVAL</span>
+            <h3>Open Air Hauptbühne</h3>
+            <p>Mainstage-Lichtdesign mit Movinghead-Rig &amp; LED-Wall-Synchronisation.</p>
+          </div>
+        </article>
+
+        <article class="show-card reveal" style="--hue: 195">
+          <div class="show-image" data-img="shows/show-02.jpg"></div>
+          <div class="show-meta">
+            <span class="show-tag">CLUB TOUR</span>
+            <h3>Live-Konzertreihe</h3>
+            <p>Programmierte Cuelists, getimed auf Tracklist &amp; Drops — vier Städte in Folge.</p>
+          </div>
+        </article>
+
+        <article class="show-card reveal" style="--hue: 340">
+          <div class="show-image" data-img="shows/show-03.jpg"></div>
+          <div class="show-meta">
+            <span class="show-tag">CORPORATE</span>
+            <h3>Award Ceremony</h3>
+            <p>Eleganter Lichtspur-Look, Spotlights auf Speaker und gezielte Audience-Moments.</p>
+          </div>
+        </article>
+
+        <article class="show-card reveal" style="--hue: 160">
+          <div class="show-image" data-img="shows/show-04.jpg"></div>
+          <div class="show-meta">
+            <span class="show-tag">ELECTRONIC</span>
+            <h3>DJ Set Visuals</h3>
+            <p>Beat-getriggerte Stroboskope &amp; Laser im Sync mit Ableton-Live-Output.</p>
+          </div>
+        </article>
+
+        <article class="show-card reveal" style="--hue: 30">
+          <div class="show-image" data-img="shows/show-05.jpg"></div>
+          <div class="show-meta">
+            <span class="show-tag">THEATER</span>
+            <h3>Stagedesign &amp; Cuelights</h3>
+            <p>Klassisches Cue-Lighting mit moderner Color-Theory für ein Theaterprojekt.</p>
+          </div>
+        </article>
+
+        <article class="show-card reveal" style="--hue: 220">
+          <div class="show-image" data-img="shows/show-06.jpg"></div>
+          <div class="show-meta">
+            <span class="show-tag">PRIVATE</span>
+            <h3>Hochzeit &amp; After-Show</h3>
+            <p>Stimmungsvolles Ambiente-Licht, automatische Übergänge in den Party-Mode.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="shows-foot reveal">
+        Mehr auf
+        <a href="https://www.instagram.com/fynn_stbr/" target="_blank" rel="noopener">
+          @fynn_stbr
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </p>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="about-text reveal">
+          <span class="section-tag">// 03 · Hinter dem Pult</span>
+          <h2>Fynn Stüber.</h2>
+          <p class="lead">
+            Lichtdesigner und Showoperator mit einer Liebe für den Moment,
+            in dem ein Saal kollektiv den Atem anhält.
+          </p>
+          <p>
+            Was als Faszination für blinkende LEDs angefangen hat, ist heute
+            Handwerk: Programmierte Shows, die Musik in Architektur übersetzen.
+            Jede Bewegung, jede Farbe, jeder Blackout &mdash; bewusst gesetzt.
+          </p>
+          <p>
+            Hinter <strong>LightSyncEvent</strong> steht der Anspruch, mehr
+            als nur „Licht an" zu liefern. Wir bauen Erlebnisse.
+          </p>
+        </div>
+
+        <div class="about-frame reveal">
+          <div class="frame-glow"></div>
+          <div class="frame-inner">
+            <div class="frame-stat"><strong>Setup</strong><span>grandMA · Avolites · Chamsys · Resolume</span></div>
+            <div class="frame-stat"><strong>Genres</strong><span>Electronic · Rock · Pop · Hip-Hop</span></div>
+            <div class="frame-stat"><strong>Reichweite</strong><span>DE · AT · CH</span></div>
+            <div class="frame-stat"><strong>Status</strong><span>Buchungen 2026 offen</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== KONTAKT ============================ -->
+    <section class="contact" id="kontakt">
+      <div class="contact-inner">
+
+        <div class="contact-head reveal">
+          <span class="section-tag">// 04 · Kontakt</span>
+          <h2>Lass uns dein Event<br/>zum Leuchten bringen.</h2>
+          <p>Erzähl uns kurz von deinem Projekt — wir melden uns innerhalb von 24 Stunden zurück.</p>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-mail">E-Mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="f-type">Eventtyp</label>
+            <select id="f-type" name="type">
+              <option>Konzert / Live-Show</option>
+              <option>Festival</option>
+              <option>Corporate / Award</option>
+              <option>Club / DJ Set</option>
+              <option>Theater / Kulturprojekt</option>
+              <option>Privatfeier</option>
+              <option>Anderes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-date">Datum (optional)</label>
+            <input id="f-date" name="date" type="date" />
+          </div>
+          <div class="field field-wide">
+            <label for="f-msg">Deine Nachricht</label>
+            <textarea id="f-msg" name="message" rows="5" required placeholder="Wo, wann, wie groß, welche Stimmung..."></textarea>
+          </div>
+          <div class="field-wide field-actions">
+            <button class="btn btn-primary" type="submit">
+              <span>Anfrage senden</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-note" id="form-note" role="status"></p>
+          </div>
+        </form>
+
+        <div class="contact-direct reveal">
+          <a class="direct-card" href="mailto:info@lightsyncevent.com">
+            <span class="direct-label">E-Mail</span>
+            <span class="direct-value">info@lightsyncevent.com</span>
+          </a>
+          <a class="direct-card" href="https://www.instagram.com/fynn_stbr/" target="_blank" rel="noopener">
+            <span class="direct-label">Instagram</span>
+            <span class="direct-value">@fynn_stbr</span>
+          </a>
+          <div class="direct-card direct-static">
+            <span class="direct-label">Region</span>
+            <span class="direct-value">Deutschland &middot; bundesweit</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-mark">
+      <svg viewBox="0 0 100 140" width="22" height="30" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M50 18 C30 18 20 36 26 56 C30 68 38 72 40 84 L60 84 C62 72 70 68 74 56 C80 36 70 18 50 18 Z" />
+          <path d="M42 84 L42 92 L58 92 L58 84 M42 96 L58 96 M44 100 L56 100 M46 104 L54 104 M50 108 L50 114" />
+        </g>
+      </svg>
+      <span>LIGHTSYNC<em>EVENT</em></span>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year"></span> Fynn Stüber</span>
+      <span>·</span>
+      <a href="mailto:info@lightsyncevent.com">info@lightsyncevent.com</a>
+    </div>
+  </footer>
+
+  <script type="module" src="scene.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
